@@ -1,0 +1,2277 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>የቦሌ ወረገኑ አባ ሳሙኤልና ቅዱስ ሚካኤል የፈለገ ህይወት ሰ/ት/ቤት — የክፍያና የመዋጮ ሲስተም</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <style>
+    :root {
+      --primary: #0f4c81;
+      --primary-dark: #092c4c;
+      --gold: #c59b27;
+      --surface: rgba(255, 255, 255, 0.96);
+      --border: #cbd5e1;
+      --text: #1e293b;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 14px;
+      font-family: "Noto Sans Ethiopic", "Segoe UI", Tahoma, sans-serif;
+      color: var(--text);
+      min-height: 100vh;
+      background-color: #0b2545;
+      background-image:
+        linear-gradient(135deg, rgba(9, 44, 76, 0.88), rgba(15, 76, 129, 0.82)),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240' viewBox='0 0 240 240'%3E%3Cg fill='none' stroke='%23e2c065' stroke-opacity='0.18' stroke-width='1.5'%3E%3Ccircle cx='120' cy='120' r='90'/%3E%3Ccircle cx='120' cy='120' r='60'/%3E%3Cpath d='M120 15 L120 225 M15 120 L225 120'/%3E%3Cpath d='M45 45 L195 195 M195 45 L45 195'/%3E%3Crect x='60' y='60' width='120' height='120' transform='rotate(45 120 120)'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: cover, 240px 240px;
+      background-position: center, center;
+      background-attachment: fixed;
+    }
+
+    .foreground-card {
+      max-width: 1280px;
+      margin: 0 auto;
+      background: var(--surface);
+      border-radius: 16px;
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.35);
+      border: 2px solid rgba(197, 155, 39, 0.65);
+      overflow: hidden;
+    }
+
+    .tibeb-border {
+      height: 10px;
+      background: repeating-linear-gradient(
+        90deg,
+        #15803d 0px, #15803d 14px,
+        #eab308 14px, #eab308 28px,
+        #b91c1c 28px, #b91c1c 42px,
+        #ffffff 42px, #ffffff 48px
+      );
+      border-bottom: 2px solid var(--gold);
+    }
+
+    .front-banner {
+      background: linear-gradient(120deg, var(--primary-dark), var(--primary));
+      color: #fff;
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      border-bottom: 3px solid var(--gold);
+    }
+
+    .front-emblem {
+      width: 56px;
+      height: 56px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.12);
+      border: 2px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .front-banner h1 {
+      margin: 0;
+      font-size: 16px;
+      line-height: 1.45;
+      font-weight: 700;
+    }
+
+    .front-banner p {
+      margin: 4px 0 0;
+      font-size: 12.5px;
+      color: #fde68a;
+    }
+
+    .main-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 12px 18px;
+      background: #f1f5f9;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .main-nav button.active-tab {
+      background: var(--primary-dark);
+      color: #fde68a;
+      border: 1px solid var(--gold);
+    }
+
+    .content {
+      padding: 16px 18px 22px;
+    }
+
+    .box {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+
+    .status-bar {
+      padding: 10px 12px;
+      background: #fff3cd;
+      border: 1px solid #ffc107;
+      border-radius: 8px;
+      margin-bottom: 14px;
+      font-weight: 700;
+      font-size: 13.5px;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+      align-items: center;
+    }
+
+    input, select, button, textarea {
+      padding: 8px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      font-size: 13.5px;
+      font-family: inherit;
+    }
+
+    button {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    button.secondary { background: #475569; }
+    button.gold { background: #b45309; }
+    button.success { background: #15803d; }
+    button.danger { background: #b91c1c; }
+    button.sm { padding: 6px 10px; font-size: 12.5px; }
+
+    .hide { display: none; }
+
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #fff;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 1140px;
+      font-size: 13px;
+    }
+
+    th {
+      background: var(--primary);
+      color: #fff;
+      padding: 8px 6px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    th.special-th {
+      background: #78350f;
+      color: #fef3c7;
+    }
+
+    td {
+      border: 1px solid #e2e8f0;
+      padding: 6px;
+      text-align: center;
+    }
+
+    td.name {
+      text-align: left;
+      font-weight: 600;
+      padding-left: 10px;
+      background: #f8fafc;
+      min-width: 185px;
+    }
+
+    td input.phone-inp {
+      width: 118px;
+      padding: 5px 6px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 12.5px;
+    }
+
+    td input.amt {
+      width: 52px;
+      padding: 5px 4px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      text-align: center;
+    }
+
+    td input.special-amt {
+      width: 72px;
+      padding: 5px 4px;
+      border: 1px solid #d97706;
+      background: #fffbeb;
+      border-radius: 6px;
+      text-align: center;
+      font-weight: 600;
+    }
+
+    td input.mname-inp {
+      width: 165px;
+      padding: 5px 7px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+    }
+
+    tr.total-row td {
+      background: #fef3c7;
+      font-weight: 700;
+      color: #78350f;
+    }
+
+    .footer-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .summary-pill {
+      background: #ecfdf5;
+      color: #065f46;
+      border: 1px solid #6ee7b7;
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-weight: 700;
+    }
+
+    .payment-wrapper {
+      max-width: 620px;
+      margin: 0 auto;
+    }
+
+    .account-box {
+      background: #fffbeb;
+      border: 1.5px solid #d97706;
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 14px;
+    }
+
+    .account-box h4 {
+      margin: 0 0 8px;
+      color: #92400e;
+      font-size: 14px;
+    }
+
+    .acc-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #fff;
+      padding: 8px 10px;
+      border-radius: 6px;
+      margin-bottom: 6px;
+      border: 1px solid #fde68a;
+      font-size: 13px;
+      gap: 8px;
+    }
+
+    .acc-edit-inp {
+      flex: 1;
+      padding: 6px 8px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-size: 13px;
+      color: #0f172a;
+      background: #f8fafc;
+      min-width: 140px;
+    }
+
+    .acc-edit-inp:not([readonly]) {
+      border: 1.5px dashed #15803d;
+      background: #fffdf7;
+    }
+
+    .qr-section {
+      background: #ffffff;
+      border: 1.5px solid var(--gold);
+      border-radius: 10px;
+      padding: 14px;
+      margin-bottom: 16px;
+    }
+
+    .qr-section h4 {
+      margin: 0 0 10px;
+      color: var(--primary-dark);
+      font-size: 14px;
+      text-align: center;
+    }
+
+    .qr-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .qr-card {
+      background: #fcfaf2;
+      border: 1px solid #e5dec9;
+      border-radius: 8px;
+      padding: 10px;
+      text-align: center;
+    }
+
+    .qr-card p {
+      margin: 0 0 8px;
+      font-size: 12px;
+      font-weight: bold;
+      color: var(--primary-dark);
+    }
+
+    .qr-box {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 110px;
+      font-size: 11px;
+      color: #64748b;
+    }
+
+    .qr-caption {
+      font-size: 11px;
+      color: #64748b;
+      margin-top: 6px;
+      display: block;
+      word-break: break-all;
+    }
+
+    .sms-box {
+      background: #fefce8;
+      border-left: 4px solid #ca8a04;
+      border-top: 1px solid #fde047;
+      border-right: 1px solid #fde047;
+      border-bottom: 1px solid #fde047;
+      border-radius: 8px;
+      padding: 12px;
+      margin-bottom: 14px;
+      font-size: 13px;
+      color: #713f12;
+      line-height: 1.5;
+    }
+
+    .warning-box {
+      background: #fef2f2;
+      border-left: 4px solid #dc2626;
+      border-top: 1px solid #fecaca;
+      border-right: 1px solid #fecaca;
+      border-bottom: 1px solid #fecaca;
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin-bottom: 16px;
+      font-size: 12.5px;
+      color: #991b1b;
+      line-height: 1.45;
+    }
+
+    .autofill-hint {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      color: #1e40af;
+      padding: 8px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      margin-bottom: 12px;
+      display: none;
+    }
+
+    .form-field {
+      width: 100%;
+      margin-bottom: 12px;
+    }
+
+    .receipt-card {
+      border: 2px solid var(--gold);
+      border-radius: 10px;
+      padding: 20px;
+      background: #fffdf7;
+    }
+
+    .receipt-header {
+      text-align: center;
+      border-bottom: 2px dashed var(--gold);
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+    }
+
+    .receipt-header h3 {
+      margin: 0 0 5px;
+      color: var(--primary-dark);
+      font-size: 17px;
+    }
+
+    .badge-pending {
+      display: inline-block;
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #fcd34d;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: bold;
+      margin-top: 8px;
+    }
+
+    .badge-verified {
+      display: inline-block;
+      background: #dcfce7;
+      color: #166534;
+      border: 1px solid #86efac;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: bold;
+      margin-top: 8px;
+    }
+
+    .receipt-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 9px;
+      font-size: 14px;
+      border-bottom: 1px solid #f1ece1;
+      padding-bottom: 5px;
+      gap: 10px;
+    }
+
+    .receipt-row span:first-child { color: #64748b; }
+    .receipt-row span:last-child { font-weight: bold; color: var(--primary-dark); text-align: right; }
+
+    .admin-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 12px;
+      margin-bottom: 12px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+    }
+
+    .admin-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+      gap: 8px;
+    }
+
+    .status-tag {
+      font-size: 11px;
+      font-weight: bold;
+      padding: 3px 8px;
+      border-radius: 12px;
+    }
+
+    .st-pending { background: #fef3c7; color: #92400e; }
+    .st-verified { background: #dcfce7; color: #166534; }
+    .st-rejected { background: #fee2e2; color: #991b1b; }
+
+    .admin-meta {
+      font-size: 13px;
+      color: #334155;
+      line-height: 1.5;
+      margin-bottom: 10px;
+    }
+
+    @media (max-width: 480px) {
+      .qr-grid { grid-template-columns: 1fr; }
+    }
+
+    @media print {
+      body * { visibility: hidden; }
+      body.printing-qr .qr-section, body.printing-qr .qr-section * { visibility: visible; }
+      body.printing-qr .qr-section { position: absolute; left: 0; top: 0; width: 100%; border: none; }
+
+      body:not(.printing-qr) #receiptCard, body:not(.printing-qr) #receiptCard * { visibility: visible; }
+      body:not(.printing-qr) #receiptCard { position: absolute; left: 0; top: 0; width: 100%; border: 2px solid var(--gold); }
+    }
+  </style>
+</head>
+<body>
+  <div class="foreground-card">
+    <div class="tibeb-border"></div>
+
+    <div class="front-banner">
+      <div class="front-emblem" aria-hidden="true">
+        <svg width="38" height="38" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="32" cy="32" r="28" stroke="#facc15" stroke-width="2.5"/>
+          <path d="M32 12V52M18 26H46" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round"/>
+          <circle cx="32" cy="32" r="6" fill="#facc15" fill-opacity="0.35"/>
+        </svg>
+      </div>
+      <div>
+        <h1 id="bannerTitle">የቦሌ ወረገኑ አባ ሳሙኤልና ቅዱስ ሚካኤል የፈለገ ህይወት ሰ/ት/ቤት — የክፍያና የመዋጮ ሲስተም</h1>
+        <p>ስልክ፡ 0967195093 / +251923869639 | Offline-First + Google Sheet Sync</p>
+      </div>
+    </div>
+
+    <div class="main-nav">
+      <button type="button" id="navPaymentBtn" class="active-tab" onclick="openTopSection('payment')">የክፍያ መሰብሰቢያና ደረሰኝ</button>
+      <button type="button" id="navMonthlyBtn" onclick="openTopSection('monthly')">ወርሃዊ መዋጮ ሠንጠረዥ</button>
+      <button type="button" id="navHisabBtn" class="gold" onclick="openTopSection('hisab')">የሒሳብ ሹም ማረጋገጫ</button>
+    </div>
+
+    <div class="content">
+      <div id="statusBar" class="status-bar">
+        ዝግጁ ነው — ክፍያ ለማስመዝገብ ቅጹን ይሙሉ ወይም የወርሃዊ መዋጮ ሠንጠረዥ / የሒሳብ ሹም ክፍል ይክፈቱ።
+      </div>
+
+      <!-- 1. PAYMENT & RECEIPT SECTION -->
+      <div id="sectionPayment" class="payment-wrapper">
+        <div id="paymentFormBox" class="box">
+          <div class="account-box">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:8px;">
+              <h4 style="margin:0;">1. በመጀመሪያ ክፍያውን በሚከተሉት አካውንቶች ይፈጽሙ፦</h4>
+              <button type="button" id="toggleAccEditBtn" class="secondary sm" onclick="toggleAccountEditMode()">🔒 አካውንት ቀይር (PIN)</button>
+            </div>
+            <div id="accLockHint" style="font-size:11.5px; color:#92400e; margin-bottom:8px;">
+              አካውንቶቹ እንዳይቀየሩ ተቆልፈዋል። ለመቀየር የሒሳብ ሹም PIN ያስገቡ።
+            </div>
+            <div class="acc-item">
+              <label for="telebirrAcc" style="margin:0;"><strong>ቴሌብር (Telebirr):</strong></label>
+              <input type="text" id="telebirrAcc" class="acc-edit-inp" value="" placeholder="አካውንት አልተሞላም (በPIN ይቀየራል)" readonly oninput="onAccountInputChange()" />
+              <button type="button" class="sm" onclick="copyInputValue('telebirrAcc')">Copy</button>
+            </div>
+            <div class="acc-item">
+              <label for="bankAcc" style="margin:0;"><strong>ባንክ አካውንት (Bank):</strong></label>
+              <input type="text" id="bankAcc" class="acc-edit-inp" value="" placeholder="አካውንት አልተሞላም (በPIN ይቀየራል)" readonly oninput="onAccountInputChange()" />
+              <button type="button" class="sm" onclick="copyInputValue('bankAcc')">Copy</button>
+            </div>
+          </div>
+
+          <div class="qr-section">
+            <h4>QR Code በመቃኘት (Scan) በቀላሉ ይክፈሉ እና ቅፁን ይክፈቱ</h4>
+            <div class="qr-grid">
+              <div class="qr-card">
+                <p>የቅፁ ሊንክ (Website QR)</p>
+                <div id="linkQrBox" class="qr-box">QR ሲጫን እዚህ ይታያል</div>
+                <span id="linkCaption" class="qr-caption"></span>
+              </div>
+              <div class="qr-card">
+                <p>የክፍያ አካውንት (Payment QR)</p>
+                <div id="payQrBox" class="qr-box">QR ሲጫን እዚህ ይታያል</div>
+                <span id="payCaption" class="qr-caption"></span>
+              </div>
+            </div>
+            <button type="button" class="sm" style="width:100%; margin-top:10px;" onclick="printQrCodes()">🖨️ QR Code ፕሪንት አድርግ (ለመለጠፍ)</button>
+          </div>
+
+          <div class="sms-box">
+            <strong>📱 በተን ስልክ (ኢንተርኔት ለሌላቸው)፦</strong><br>
+            በ *127# (ቴሌብር) ወይም በ *889# (CBE) ገንዘቡን ከላኩ በኋላ፣ የደረሰዎትን የማረጋገጫ SMS ወደ <strong>0967195093</strong> ወይም <strong>+251923869639</strong> Forward ያድርጉ፤ ወዲያውኑ የደረሰኝ ቁጥር ይላክልዎታል።
+          </div>
+
+          <div class="warning-box">
+            <strong>⚠️ የጥንቃቄ ማሳሰቢያ፦</strong> ክፍያውን ከፈጸሙ በኋላ መረጃዎ ለማረጋገጫ ይቀመጣል። የሒሳብ ሹሙ ክፍያውን በባንክ/ቴሌብር መግለጫ ካረጋገጠ በኋላ የጸደቀ ደረሰኝ ይላክልዎታል። የተሳሳተ ወይም የተደጋገመ Transaction ID ተቀባይነት አይኖረውም።
+          </div>
+
+          <form id="sundayPaymentForm">
+            <h4 style="margin:0 0 12px; color:var(--primary-dark);">2. ክፍያውን ለማስመዝገብ ይህንን ይሙሉ፦</h4>
+
+            <label>የክፍያ አይነት</label>
+            <select id="paymentType" class="form-field" onchange="handlePaymentTypeOrNameChange()" required>
+              <option value="ወርሃዊ መዋጮ">ወርሃዊ መዋጮ</option>
+              <option value="የዓመት መዋጮ">የዓመት መዋጮ</option>
+              <option value="የልዩ ፕሮግራም / ጉዞ">የልዩ ፕሮግራም / ጉዞ</option>
+              <option value="የትምህርት መሳሪያ / መጽሐፍ">የትምህርት መሳሪያ / መጽሐፍ</option>
+              <option value="ሌላ ክፍያ / ስጦታ">ሌላ ክፍያ / ስጦታ</option>
+            </select>
+
+            <div id="autofillHint" class="autofill-hint">
+              💡 የወርሃዊ መዋጮ ሲመረጥ ከተመዘገቡ ስሞች ውስጥ ስም ሲመርጡ ወይም ሲጽፉ ክፍል እና ስልክ በራሱ ይሞላሉ።
+            </div>
+
+            <label>የሰንበት ተማሪው / የከፋዩ ሙሉ ስም (ከዝርዝር ይምረጡ ወይም ይጻፉ)</label>
+            <select id="memberSelect" class="form-field" onchange="onMemberDropdownSelect()">
+              <option value="">-- ከተመዘገቡ ስሞች ይምረጡ ወይም ከታች ይጻፉ --</option>
+            </select>
+            <input type="text" id="studentName" class="form-field" list="membersList" placeholder="ወይም ሙሉ ስም እዚህ ይጻፉ" oninput="handlePaymentTypeOrNameChange()" onchange="handlePaymentTypeOrNameChange()" required />
+            <datalist id="membersList"></datalist>
+
+            <label>ክፍል</label>
+            <input type="text" id="studentClass" class="form-field" placeholder="ክፍል ያስገቡ (ለምሳሌ፡ ወጣት ክፍል / ማዕከላውያን)" required />
+
+            <label>ስልክ ቁጥር (የወላጅ ወይም የከፋይ)</label>
+            <input type="tel" id="payerInfo" class="form-field" placeholder="09..." required />
+
+            <label>የተከፈለው የብር መጠን (ETB)</label>
+            <input type="number" id="amount" class="form-field" min="1" step="any" placeholder="የብር መጠን" required />
+
+            <label>የተከፈለበት መንገድ</label>
+            <select id="method" class="form-field" required>
+              <option value="ቴሌብር (Telebirr)">ቴሌብር (Telebirr)</option>
+              <option value="ንግድ ባንክ (CBE)">ንግድ ባንክ (CBE)</option>
+              <option value="በካሽ (Cash)">በካሽ (Cash)</option>
+              <option value="ሌላ ባንክ">ሌላ ባንክ</option>
+            </select>
+
+            <label>Transaction ID / የማረጋገጫ ቁጥር (ለካሽ የደረሰኝ/ማስታወሻ ቁጥር)</label>
+            <input type="text" id="txId" class="form-field" placeholder="ከSMS የተላከውን ቁጥር ወይም የካሽ ማስታወሻ ያስገቡ" required />
+
+            <button type="submit" id="submitBtn" class="success" style="width:100%; padding:12px; font-size:15px;">
+              ለማረጋገጫ ላክ
+            </button>
+          </form>
+        </div>
+
+        <div id="pendingNoticeSection" class="box hide">
+          <div class="receipt-card">
+            <div class="receipt-header">
+              <h3>ጥያቄዎ ለማረጋገጫ ተልኳል</h3>
+              <small style="display:block; color:#334155; font-weight:600;">የቦሌ ወረገኑ አባ ሳሙኤልና ቅዱስ ሚካኤል የፈለገ ህይወት ሰንበት ትምህርት ቤት</small>
+              <span class="badge-pending">⏳ ለማረጋገጥ የሚጠብቅ (Pending)</span>
+            </div>
+            <div class="receipt-row"><span>የመመዝገቢያ ቁጥር:</span> <span id="pId"></span></div>
+            <div class="receipt-row"><span>ሙሉ ስም:</span> <span id="pStudent"></span></div>
+            <div class="receipt-row"><span>ክፍል:</span> <span id="pClass"></span></div>
+            <div class="receipt-row"><span>የክፍያ አይነት:</span> <span id="pType"></span></div>
+            <div class="receipt-row"><span>የብር መጠን:</span> <span id="pAmount"></span></div>
+            <div class="receipt-row"><span>Transaction ID:</span> <span id="pTxId"></span></div>
+            <p style="text-align:center; font-size:12px; color:#713f12; background:#fefce8; padding:10px; border-radius:6px; margin-top:12px; line-height:1.5;">
+              ክፍያዎ በባንክ/ቴሌብር መግለጫ ከተረጋገጠ በኋላ የጸደቀው ደረሰኝ ይዘጋጅልዎታል።<br>
+              ለመረጃ፡ 0967195093 / +251923869639
+            </p>
+            <button type="button" class="secondary" style="width:100%; margin-top:10px;" onclick="resetPaymentForm()">አዲስ ክፍያ መዝግብ</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. MONTHLY CONTRIBUTION TABLE SECTION -->
+      <div id="sectionMonthly" class="hide">
+        <div id="loginBox" class="box">
+          <h3 style="margin:0 0 10px; color:var(--primary-dark);">የወርሃዊ መዋጮ ሠንጠረዥ — የPIN መግቢያ</h3>
+          <div class="toolbar">
+            <select id="loginDept">
+              <option value="ወጣት">ወጣት ክፍል</option>
+              <option value="ማዕከላውያን">ማዕከላውያን ክፍል</option>
+              <option value="Admin">Admin</option>
+            </select>
+            <input id="loginPin" type="password" placeholder="PIN ኮድ ያስገቡ" />
+            <button type="button" onclick="doLogin()">ግባ</button>
+          </div>
+        </div>
+
+        <div id="appBox" class="hide">
+          <div class="box" style="padding:10px;">
+            <div class="toolbar" style="margin:0;">
+              <button type="button" class="secondary sm" onclick="switchSubTab('form')">የመዋጮ ቅጽ</button>
+              <button type="button" class="secondary sm" onclick="switchSubTab('list')">የቅጾች ዝርዝር (<span id="formCount">0</span>)</button>
+              <button type="button" id="adminTabBtn" class="secondary sm hide" onclick="switchSubTab('admin')">Admin / PIN</button>
+              <button type="button" class="success sm" onclick="loadFromGoogleSheet(false)">🔄 ከSheet አምጣ</button>
+              <button type="button" class="gold sm" onclick="syncQueue()">Sync አሁን (<span id="queueCount">0</span>)</button>
+              <button type="button" class="danger sm" onclick="doLogout()">ውጣ</button>
+            </div>
+          </div>
+
+          <div id="tabForm" class="box">
+            <div class="toolbar">
+              <select id="activeDept" onchange="onDeptSwitch()">
+                <option value="ወጣት">ወጣት ክፍል</option>
+                <option value="ማዕከላውያን">ማዕከላውያን ክፍል</option>
+              </select>
+              <input id="collectorInput" type="text" placeholder="የሰብሳቢ ስም..." />
+              <select id="monthLimit" onchange="renderTable()">
+                <option value="12" selected>12 ወራት (ሙሉ ዓመት)</option>
+                <option value="1">1 ወር</option>
+                <option value="3">3 ወራት</option>
+                <option value="6">6 ወራት</option>
+              </select>
+              <input type="text" id="searchInput" placeholder="በስም ወይም በስልክ ፈልግ..." oninput="renderTable()" />
+            </div>
+
+            <div id="maekAddRow" class="toolbar hide">
+              <input type="text" id="newMemberName" placeholder="አዲስ የማዕከላውያን አባል ስም..." />
+              <input type="tel" id="newMemberPhone" placeholder="ስልክ ቁጥር አስገባ" />
+              <button type="button" onclick="addMember()">+ አባል ጨምር</button>
+            </div>
+
+            <div class="table-wrap">
+              <table>
+                <thead id="thead"></thead>
+                <tbody id="tbody"></tbody>
+              </table>
+            </div>
+
+            <div class="footer-actions">
+              <div id="grandPill" class="summary-pill">ጠቅላላ ድምር: 0 ብር</div>
+              <div class="toolbar" style="margin:0;">
+                <button type="button" class="secondary" onclick="saveSubmission(false)">በስልክ አስቀምጥ</button>
+                <button type="button" onclick="saveSubmission(true)">አስቀምጥና Sync አድርግ</button>
+                <button type="button" class="secondary" onclick="exportCSV()">CSV አውርድ</button>
+                <button type="button" class="secondary" onclick="resetData()">ዳግም ጀምር</button>
+              </div>
+            </div>
+          </div>
+
+          <div id="tabList" class="box hide">
+            <h3 style="margin:0 0 10px; color:var(--primary-dark);">የተመዘገቡ ቅጾች ዝርዝር</h3>
+            <div class="table-wrap">
+              <table style="min-width:680px;">
+                <thead>
+                  <tr>
+                    <th>ቀን / ሰዓት</th>
+                    <th>ክፍል</th>
+                    <th>ሰብሳቢ</th>
+                    <th>አባላት</th>
+                    <th>ድምር</th>
+                    <th>ሁኔታ</th>
+                    <th>ድርጊት</th>
+                  </tr>
+                </thead>
+                <tbody id="listTbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div id="tabAdmin" class="box hide">
+            <h3 style="margin:0 0 10px; color:var(--primary-dark);">Admin — የPIN ቁጥሮች</h3>
+            <div class="toolbar">
+              <input id="pinYouthInp" type="password" placeholder="አዲስ ወጣት PIN" />
+              <input id="pinMaekInp" type="password" placeholder="አዲስ ማዕከላውያን PIN" />
+              <input id="pinAdminInp" type="password" placeholder="አዲስ Admin PIN" />
+              <button type="button" onclick="savePins()">PIN አስቀምጥ</button>
+              <button type="button" class="danger" onclick="resetPins()">ወደ ነባር PIN መልስ</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. HISAB SHUM VERIFICATION & RECEIPT SECTION -->
+      <div id="sectionHisab" class="payment-wrapper hide">
+        <div id="hisabLoginBox" class="box">
+          <h3 style="margin:0 0 10px; color:var(--primary-dark);">የሒሳብ ሹም ማረጋገጫ — የPIN መግቢያ</h3>
+          <p style="font-size:12.5px; color:#475569; margin:0 0 12px;">
+            የሒሳብ ሹም ክፍልን ለመክፈት የሒሳብ ሹም PIN ኮድ ያስገቡ።
+          </p>
+          <div class="toolbar" style="margin:0;">
+            <input id="hisabLoginPin" type="password" placeholder="የሒሳብ ሹም PIN ኮድ ያስገቡ" onkeydown="if(event.key==='Enter'){event.preventDefault();doHisabLogin();}" />
+            <button type="button" class="gold" onclick="doHisabLogin()">ግባ</button>
+          </div>
+        </div>
+
+        <div id="hisabPanelBox" class="box hide">
+          <h3 style="margin:0 0 8px; color:var(--primary-dark);">የሒሳብ ሹም — የክፍያ ማረጋገጫ እና የደረሰኝ ማዘጋጃ</h3>
+          <p style="font-size:12.5px; color:#475569; margin:0 0 14px;">
+            Transaction IDን እና የብር መጠንን በባንክ/ቴሌብር መግለጫ አረጋግጠው <strong>"✓ አጽድቅ እና ደረሰኝ አዘጋጅ"</strong> የሚለውን ይጫኑ።
+          </p>
+
+          <div style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:8px; padding:12px; margin-bottom:16px;">
+            <strong style="font-size:13px; color:var(--primary-dark); display:block; margin-bottom:8px;">+ አዲስ አባል / ተማሪ ወደ Auto-fill ዝርዝር ጨምር</strong>
+            <input type="text" id="newMemberDirName" placeholder="ሙሉ ስም" style="width:100%; margin-bottom:8px;" />
+            <input type="text" id="newMemberDirClass" placeholder="ክፍል" style="width:100%; margin-bottom:8px;" />
+            <input type="tel" id="newMemberDirPhone" placeholder="ስልክ ቁጥር አስገባ" style="width:100%; margin-bottom:8px;" />
+            <button type="button" style="width:100%;" onclick="addMemberToDirectory()">ወደ Auto-fill ዝርዝር ጨምር</button>
+          </div>
+
+          <div class="toolbar" style="margin-bottom:12px;">
+            <button type="button" class="success sm" onclick="loadFromGoogleSheet(false)">🔄 ከGoogle Sheet አድስ</button>
+            <button type="button" class="gold sm" onclick="exportPaymentsCSV()">📥 የክፍያ ዝርዝር በExcel/CSV አውርድ</button>
+            <button type="button" class="danger sm" onclick="doHisabLogout()">🔒 ቆልፍ / ውጣ</button>
+          </div>
+
+          <div style="background:#fffbeb; border:1px solid #f59e0b; border-radius:8px; padding:12px; margin-bottom:16px;">
+            <strong style="font-size:13px; color:#92400e; display:block; margin-bottom:8px;">🔑 የመሰብሰቢያ ክፍሎች PIN ኮድ ቀይር</strong>
+            <div class="toolbar" style="margin-bottom:8px;">
+              <select id="pinTargetDept" style="flex:1; min-width:160px;">
+                <option value="hisab">የሒሳብ ሹም PIN</option>
+                <option value="ወጣት">ወጣት ክፍል መሰብሰቢያ PIN</option>
+                <option value="ማዕከላውያን">ማዕከላውያን ክፍል መሰብሰቢያ PIN</option>
+                <option value="Admin">Admin መሰብሰቢያ PIN</option>
+              </select>
+              <input id="newCodeInp" type="password" placeholder="አዲስ PIN ኮድ ያስገቡ" style="flex:1; min-width:150px;" />
+              <input id="confirmCodeInp" type="password" placeholder="አዲስ PIN ድጋሚ ያስገቡ" style="flex:1; min-width:150px;" />
+            </div>
+            <button type="button" class="gold" style="width:100%;" onclick="changeSelectedPinCode()">ኮድ ቀይር / አስቀምጥ</button>
+          </div>
+
+          <div id="hisabSubmissionsList"></div>
+        </div>
+
+        <div id="approvedReceiptBox" class="box hide">
+          <div class="receipt-card" id="receiptCard">
+            <div class="receipt-header">
+              <h3>የተረጋገጠ የክፍያ ደረሰኝ</h3>
+              <small style="display:block; color:#334155; font-weight:600;">የቦሌ ወረገኑ አባ ሳሙኤልና ቅዱስ ሚካኤል የፈለገ ህይወት ሰንበት ትምህርት ቤት</small>
+              <span class="badge-verified">✓ ተረጋግጧል (Verified)</span>
+            </div>
+            <div class="receipt-row"><span>የደረሰኝ ቁጥር:</span> <span id="rId"></span></div>
+            <div class="receipt-row"><span>ቀን:</span> <span id="rDate"></span></div>
+            <div class="receipt-row"><span>ሙሉ ስም:</span> <span id="rStudent"></span></div>
+            <div class="receipt-row"><span>ክፍል:</span> <span id="rClass"></span></div>
+            <div class="receipt-row"><span>ስልክ ቁጥር:</span> <span id="rPayer"></span></div>
+            <div class="receipt-row"><span>የክፍያ አይነት:</span> <span id="rType"></span></div>
+            <div class="receipt-row"><span>የብር መጠን:</span> <span id="rAmount"></span></div>
+            <div class="receipt-row"><span>የክፍያ መንገድ:</span> <span id="rMethod"></span></div>
+            <div class="receipt-row"><span>Transaction ID:</span> <span id="rTxId"></span></div>
+            <p style="text-align:center; font-size:12px; color:#64748b; margin-top:14px; line-height:1.5;">
+              እግዚአብሔር ይስጥልን! ክፍያው በሒሳብ ሹም ተረጋግጦ ደረሰኝ ተሰጥቷል።<br>
+              ለመረጃ፡ 0967195093 / +251923869639
+            </p>
+          </div>
+
+          <div class="toolbar" style="margin-top:12px;">
+            <button type="button" style="flex:1;" onclick="printReceipt()">ደረሰኝ አውርድ / Print</button>
+            <button type="button" class="gold" style="flex:1;" onclick="copyApprovedReceiptText()">ጽሁፍ ቅዳ</button>
+            <button type="button" class="success" style="flex:1;" onclick="sendReceiptViaWhatsApp()">WhatsApp ላክ</button>
+            <button type="button" class="secondary" style="flex:1;" onclick="sendReceiptViaSMS()">SMS ላክ</button>
+            <button type="button" class="gold" style="flex:1;" onclick="sendReceiptViaTelegram()">Telegram ላክ</button>
+            <button type="button" class="secondary" style="flex:1;" onclick="backToHisabList()">ወደ ሒሳብ ሹም ተመለስ</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tibeb-border"></div>
+  </div>
+  <script>
+    const API_URL = "https://script.google.com/macros/s/AKfycbzzz7OKeBNwIBDMqtboeviDAlmuTd-LRmEzxqN9I3XYMZTmTM_pDNtniEROs_hjq9lf/exec";
+    const DEFAULT_HISAB_PIN = "2019";
+    const HISAB_PIN_KEY = "felege_hiwot_hisab_pin_v1";
+    let hisabPin = DEFAULT_HISAB_PIN;
+    let hisabUnlocked = false;
+
+    const MONTHS = [
+      "መስከረም","ጥቅምት","ኅዳር","ታኅሣሥ","ጥር","የካቲት",
+      "መጋቢት","ሚያዝያ","ግንቦት","ሰኔ","ሐምሌ","ነሐሴ"
+    ];
+    const YOUTH_KEY = "felege_hiwot_youth_v4";
+    const MAEK_KEY = "felege_hiwot_maek_v4";
+    const FORMS_KEY = "felege_hiwot_forms_v4";
+    const QUEUE_KEY = "felege_hiwot_queue_v4";
+    const PINS_KEY = "felege_hiwot_pins_v4";
+    const PAYMENT_SUBS_KEY = "felege_hiwot_payment_subs_v2";
+    const AUTOFILL_DIR_KEY = "felege_hiwot_autofill_dir_v2";
+    const ACC_KEY = "felege_hiwot_accounts_v1";
+
+    const DEFAULT_PINS = { "ወጣት": "7777", "ማዕከላውያን": "8888", "Admin": "0000" };
+
+    const DEFAULT_YOUTH_ROWS = [
+      { name: "መ/ር አብርሃም ንጉሤ", phone: "", special: "", payments: [] },
+      { name: "ዲ/ን ገዜ ዋሤ", phone: "", special: "", payments: [] },
+      { name: "ዲ/ን ብሩክ ትሪሎ", phone: "", special: "", payments: [] },
+      { name: "ዲ/ን ክብሮም ተስፋዬ", phone: "", special: "", payments: [10, 10, 10] },
+      { name: "ዲ/ን ተስፋዬ ዳልጋ", phone: "", special: "", payments: [] },
+      { name: "ዲ/ን ቃለአብ ዘየደ", phone: "", special: "", payments: [] },
+      { name: "ዲ/ን በእምነት ብርሃኑ", phone: "", special: "", payments: [] },
+      { name: "ዲ/ን ዳዊት ለሉ", phone: "", special: "", payments: [] },
+      { name: "ዲ/ን አሸናፊ ጎሽሜ", phone: "", special: "", payments: [] },
+      { name: "ዲ/ን ሶፎንያስ መንገሻ", phone: "", special: "", payments: [] },
+      { name: "ዲ/ን ዘመን በየነ", phone: "", special: "", payments: [] },
+      { name: "ዲ/ን ጌታሰው በለጠ", phone: "", special: "", payments: [] },
+      { name: "ዲ/ን ናትናኤል ፀጋዬ", phone: "", special: "", payments: [] },
+      { name: "ቢንያም አለባቸው", phone: "", special: "", payments: [] },
+      { name: "አማረ ትኩ (?)", phone: "", special: "", payments: [] },
+      { name: "በረከት ዳሳለኝ (?)", phone: "", special: "", payments: [] },
+      { name: "ሒሩት ሰሎሞን", phone: "", special: "", payments: [] },
+      { name: "ጌጤነሽ ደምስ", phone: "", special: "", payments: [10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10] },
+      { name: "አስናቀ መስፍን (?)", phone: "", special: "", payments: [] },
+      { name: "ቅድስት ጎበና (?)", phone: "", special: "", payments: [] },
+      { name: "ሃይማኖት ጌታሰው", phone: "", special: "", payments: [] },
+      { name: "ከበቡሽ ስዮም", phone: "", special: "", payments: [] },
+      { name: "ከበቡሽ ሀብታሙ", phone: "", special: "", payments: [] },
+      { name: "ሀይማኖት ተገኝ", phone: "", special: "", payments: [] },
+      { name: "ህሊና ታሪኩ", phone: "", special: "", payments: [] },
+      { name: "ውባለም ካሳ", phone: "", special: "", payments: [] },
+      { name: "ጥሩወርቅ ግርማ", phone: "", special: "", payments: [] },
+      { name: "ሀና አትርፍ", phone: "", special: "", payments: [] },
+      { name: "ሀና አበበ", phone: "", special: "", payments: [] },
+      { name: "እድላዊት ነጋሽ", phone: "", special: "", payments: [] },
+      { name: "ገነት ሲሳይ", phone: "", special: "", payments: [] },
+      { name: "ቃልኪዳን በለጠ", phone: "", special: "", payments: [] },
+      { name: "ነፃነት ሲሳይ", phone: "", special: "", payments: [] },
+      { name: "መአዛ ታደሰ", phone: "", special: "", payments: [] },
+      { name: "እመቤት አዕምሮ", phone: "", special: "", payments: [] },
+      { name: "ብርቱካን አያል", phone: "", special: "", payments: [] },
+      { name: "በላይ ጥበቡ", phone: "", special: "", payments: [] },
+      { name: "ሀና ማርያም ወርቁ", phone: "", special: "", payments: [] },
+      { name: "ረድኤት ተሾመ", phone: "", special: "", payments: [] },
+      { name: "አማረች ፀጋ", phone: "", special: "", payments: [] },
+      { name: "ትዕግስት ካሳሁን", phone: "", special: "", payments: [] },
+      { name: "ማርታ ምትኩ", phone: "", special: "", payments: [] },
+      { name: "ሃይማኖት መርሻ", phone: "", special: "", payments: [] },
+      { name: "ብዙዬ ወርቅነህ", phone: "", special: "", payments: [] },
+      { name: "ማርሸት ሙልዬ", phone: "", special: "", payments: [] },
+      { name: "ዮርዳኖስ ሰማኸኝ", phone: "", special: "", payments: [] },
+      { name: "ናትናኤል ሞላ", phone: "", special: "", payments: [10, 10, 10, 10, 10] },
+      { name: "ተዋበች ብርሃኑ", phone: "", special: "", payments: [] },
+      { name: "ሜሮን ሰለሞን", phone: "", special: "", payments: [10, 10] },
+      { name: "ሚሊዮን ደብረ ሊባኖስ (?)", phone: "", special: "", payments: [10, 10] },
+      { name: "ዳግም እንግዳው (?)", phone: "", special: "", payments: [10, 10, 10, 10, 10] },
+      { name: "አደባባይ አሌ", phone: "", special: "", payments: [10, 10] }
+    ];
+
+    const DEFAULT_MAEK_ROWS = Array.from({ length: 10 }, () => ({
+      name: "",
+      phone: "",
+      special: "",
+      payments: []
+    }));
+
+    let memStore = {};
+    let pins = { ...DEFAULT_PINS };
+    let youthMembers = [];
+    let maekMembers = [];
+    let savedForms = [];
+    let syncQueueList = [];
+    let paymentSubs = [];
+    let autofillDir = [];
+
+    function setStatus(msg) {
+      document.getElementById("statusBar").innerHTML = msg;
+    }
+
+    function readStore(key, fallback) {
+      try {
+        if (window.localStorage) {
+          const raw = window.localStorage.getItem(key);
+          if (raw !== null) return JSON.parse(raw);
+        }
+      } catch (e) {}
+      if (memStore[key] !== undefined) return JSON.parse(JSON.stringify(memStore[key]));
+      return JSON.parse(JSON.stringify(fallback));
+    }
+
+    function writeStore(key, val) {
+      memStore[key] = JSON.parse(JSON.stringify(val));
+      try {
+        if (window.localStorage) {
+          window.localStorage.setItem(key, JSON.stringify(val));
+        }
+      } catch (e) {}
+    }
+
+    function buildYouthDefaults() {
+      return DEFAULT_YOUTH_ROWS.map((row, idx) => {
+        const payments = Array(12).fill("");
+        row.payments.forEach((amt, mIdx) => { if (mIdx < 12) payments[mIdx] = amt; });
+        return { id: idx + 1, name: row.name, phone: row.phone || "", special: row.special || "", payments };
+      });
+    }
+
+    function buildMaekDefaults() {
+      return DEFAULT_MAEK_ROWS.map((row, idx) => ({
+        id: idx + 1,
+        name: row.name || "",
+        phone: row.phone || "",
+        special: row.special || "",
+        payments: Array(12).fill("")
+      }));
+    }
+
+    let accountEditUnlocked = false;
+
+    function applyAccountLockUI() {
+      const tbInp = document.getElementById("telebirrAcc");
+      const bkInp = document.getElementById("bankAcc");
+      const btn = document.getElementById("toggleAccEditBtn");
+      const hint = document.getElementById("accLockHint");
+
+      if (tbInp) tbInp.readOnly = !accountEditUnlocked;
+      if (bkInp) bkInp.readOnly = !accountEditUnlocked;
+
+      if (btn) {
+        if (accountEditUnlocked) {
+          btn.textContent = "🔓 ቆልፍ / አስቀምጥ";
+          btn.className = "success sm";
+        } else {
+          btn.textContent = "🔒 አካውንት ቀይር (PIN)";
+          btn.className = "secondary sm";
+        }
+      }
+
+      if (hint) {
+        hint.textContent = accountEditUnlocked
+          ? "አሁን ለማስተካከል ተከፍቷል — ሲጨርሱ 'ቆልፍ / አስቀምጥ' ይጫኑ።"
+          : "አካውንቶቹ እንዳይቀየሩ ተቆልፈዋል። ለመቀየር የሒሳብ ሹም PIN ያስገቡ።";
+      }
+    }
+
+    function toggleAccountEditMode() {
+      initState();
+      if (!accountEditUnlocked) {
+        const entered = prompt("አካውንት ለመቀየር የሒሳብ ሹም PIN ኮድ ያስገቡ:");
+        if (entered !== hisabPin) {
+          alert("የተሳሳተ PIN ኮድ ነው! አካውንቱን መቀየር አይቻልም።");
+          return;
+        }
+        accountEditUnlocked = true;
+        applyAccountLockUI();
+        const tbInp = document.getElementById("telebirrAcc");
+        if (tbInp) tbInp.focus();
+      } else {
+        accountEditUnlocked = false;
+        applyAccountLockUI();
+        onAccountInputChange();
+        setStatus("የክፍያ አካውንቶች ተቀምጠው ተቆልፈዋል።");
+      }
+    }
+
+    function initAccounts() {
+      const savedAcc = readStore(ACC_KEY, { telebirr: "", bank: "" });
+      const tbInp = document.getElementById("telebirrAcc");
+      const bkInp = document.getElementById("bankAcc");
+      if (tbInp) tbInp.value = savedAcc.telebirr || "";
+      if (bkInp) bkInp.value = savedAcc.bank || "";
+      accountEditUnlocked = false;
+      applyAccountLockUI();
+    }
+
+    function onAccountInputChange() {
+      if (!accountEditUnlocked) {
+        initAccounts();
+        return;
+      }
+      const tbVal = (document.getElementById("telebirrAcc").value || "");
+      const bkVal = (document.getElementById("bankAcc").value || "");
+      writeStore(ACC_KEY, { telebirr: tbVal, bank: bkVal });
+      generateQRs();
+    }
+
+    function copyInputValue(inputId) {
+      const el = document.getElementById(inputId);
+      const text = (el ? el.value : "").trim();
+      if (!text) {
+        alert("መጀመሪያ አካውንት ቁጥር ያስገቡ (ቦታው ባዶ ነው)።");
+        if (el) el.focus();
+        return;
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => alert("ተቀድቷል (Copied): " + text));
+      } else {
+        alert("ተቀድቷል (Copied): " + text);
+      }
+    }
+
+    function initState() {
+      pins = readStore(PINS_KEY, DEFAULT_PINS);
+      const savedHisabPin = readStore(HISAB_PIN_KEY, null);
+      hisabPin = (typeof savedHisabPin === "string" && savedHisabPin.trim()) ? savedHisabPin.trim() : DEFAULT_HISAB_PIN;
+      const savedYouth = readStore(YOUTH_KEY, null);
+      const savedMaek = readStore(MAEK_KEY, null);
+      youthMembers = (Array.isArray(savedYouth) && savedYouth.length)
+        ? savedYouth.map(m => ({ ...m, phone: m.phone || "", special: m.special !== undefined ? m.special : "" }))
+        : buildYouthDefaults();
+      maekMembers = Array.isArray(savedMaek)
+        ? savedMaek.map(m => ({ ...m, phone: m.phone || "", special: m.special !== undefined ? m.special : "" }))
+        : buildMaekDefaults();
+      savedForms = readStore(FORMS_KEY, []);
+      syncQueueList = readStore(QUEUE_KEY, []);
+      paymentSubs = readStore(PAYMENT_SUBS_KEY, []);
+
+      const defaultDir = youthMembers.map(m => ({
+        name: m.name,
+        className: "ወጣት ክፍል",
+        phone: m.phone || ""
+      }));
+      autofillDir = readStore(AUTOFILL_DIR_KEY, defaultDir);
+      refreshBadges();
+    }
+
+    function refreshBadges() {
+      document.getElementById("formCount").textContent = String(savedForms.length);
+      document.getElementById("queueCount").textContent = String(syncQueueList.length);
+    }
+
+    function openTopSection(sec) {
+      document.getElementById("sectionPayment").classList.toggle("hide", sec !== "payment");
+      document.getElementById("sectionMonthly").classList.toggle("hide", sec !== "monthly");
+      document.getElementById("sectionHisab").classList.toggle("hide", sec !== "hisab");
+
+      document.getElementById("navPaymentBtn").classList.toggle("active-tab", sec === "payment");
+      document.getElementById("navMonthlyBtn").classList.toggle("active-tab", sec === "monthly");
+      document.getElementById("navHisabBtn").classList.toggle("active-tab", sec === "hisab");
+
+      if (sec === "hisab") {
+        initState();
+        document.getElementById("approvedReceiptBox").classList.add("hide");
+        if (hisabUnlocked) {
+          document.getElementById("hisabLoginBox").classList.add("hide");
+          document.getElementById("hisabPanelBox").classList.remove("hide");
+          renderHisabList();
+          loadFromGoogleSheet(false);
+        } else {
+          document.getElementById("hisabPanelBox").classList.add("hide");
+          document.getElementById("hisabLoginBox").classList.remove("hide");
+          const hInp = document.getElementById("hisabLoginPin");
+          if (hInp) { hInp.value = ""; hInp.focus(); }
+          setStatus("የሒሳብ ሹም ክፍል ተቆልፏል — ለመግባት የሒሳብ ሹም PIN ያስገቡ።");
+        }
+      } else if (sec === "payment") {
+        initAccounts();
+        renderMembersDatalist();
+        handlePaymentTypeOrNameChange();
+        generateQRs();
+      }
+    }
+
+    function renderMembersDatalist() {
+      const dl = document.getElementById("membersList");
+      const sel = document.getElementById("memberSelect");
+      const prevVal = document.getElementById("studentName").value.trim();
+
+      dl.innerHTML = "";
+      if (sel) {
+        sel.innerHTML = '<option value="">-- ከተመዘገቡ ስሞች ይምረጡ ወይም ከታች ይጻፉ --</option>';
+      }
+
+      autofillDir.forEach(m => {
+        const cleanName = (m.name || "").trim();
+        if (!cleanName) return;
+
+        const opt = document.createElement("option");
+        opt.value = cleanName;
+        dl.appendChild(opt);
+
+        if (sel) {
+          const sOpt = document.createElement("option");
+          sOpt.value = cleanName;
+          sOpt.textContent = m.className ? `${cleanName} (${m.className})` : cleanName;
+          if (cleanName === prevVal) sOpt.selected = true;
+          sel.appendChild(sOpt);
+        }
+      });
+    }
+
+    function onMemberDropdownSelect() {
+      const sel = document.getElementById("memberSelect");
+      const nameInp = document.getElementById("studentName");
+      if (sel && sel.value) {
+        nameInp.value = sel.value;
+      }
+      handlePaymentTypeOrNameChange();
+    }
+
+    function handlePaymentTypeOrNameChange() {
+      const payType = document.getElementById("paymentType").value;
+      const hint = document.getElementById("autofillHint");
+      hint.style.display = (payType === "ወርሃዊ መዋጮ") ? "block" : "none";
+
+      const typedName = document.getElementById("studentName").value.trim();
+      const sel = document.getElementById("memberSelect");
+      if (sel) {
+        const hasMatch = Array.from(sel.options).some(o => o.value === typedName);
+        sel.value = hasMatch ? typedName : "";
+      }
+
+      const matched = autofillDir.find(m => m.name.trim() === typedName);
+      if (matched) {
+        if (matched.className) document.getElementById("studentClass").value = matched.className;
+        if (matched.phone) document.getElementById("payerInfo").value = matched.phone;
+      }
+    }
+
+    function addMemberToDirectory() {
+      const name = document.getElementById("newMemberDirName").value.trim();
+      const className = document.getElementById("newMemberDirClass").value.trim();
+      const phone = document.getElementById("newMemberDirPhone").value.trim();
+      if (!name) {
+        alert("እባክዎ ሙሉ ስም ያስገቡ።");
+        return;
+      }
+      const idx = autofillDir.findIndex(m => m.name.trim() === name);
+      if (idx >= 0) {
+        autofillDir[idx] = { name, className, phone };
+      } else {
+        autofillDir.push({ name, className, phone });
+      }
+      writeStore(AUTOFILL_DIR_KEY, autofillDir);
+      renderMembersDatalist();
+      document.getElementById("newMemberDirName").value = "";
+      document.getElementById("newMemberDirClass").value = "";
+      document.getElementById("newMemberDirPhone").value = "";
+      alert("በAuto-fill ዝርዝር ውስጥ ተመዝግቧል።");
+    }
+
+    document.getElementById("sundayPaymentForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      const txIdVal = document.getElementById("txId").value.trim();
+      const amountVal = parseFloat(document.getElementById("amount").value);
+
+      if (!txIdVal || txIdVal.length < 4) {
+        alert("እባክዎ ትክክለኛ Transaction ID ያስገቡ።");
+        return;
+      }
+      if (isNaN(amountVal) || amountVal <= 0) {
+        alert("እባክዎ ትክክለኛ የብር መጠን ያስገቡ።");
+        return;
+      }
+
+      const btn = document.getElementById("submitBtn");
+      btn.disabled = true;
+      btn.innerText = "እየተላከ ነው...";
+
+      const receiptId = "FH-" + Math.floor(100000 + Math.random() * 900000);
+      const today = new Date().toLocaleString("am-ET");
+      const studentNameVal = document.getElementById("studentName").value.trim();
+      const studentClassVal = document.getElementById("studentClass").value.trim();
+      const phoneVal = document.getElementById("payerInfo").value.trim();
+      const payTypeVal = document.getElementById("paymentType").value;
+      const methodVal = document.getElementById("method").value;
+      const amountStr = amountVal + " ብር";
+
+      const existingIdx = autofillDir.findIndex(m => m.name.trim() === studentNameVal);
+      if (existingIdx >= 0) {
+        autofillDir[existingIdx].className = studentClassVal;
+        autofillDir[existingIdx].phone = phoneVal;
+      } else {
+        autofillDir.push({ name: studentNameVal, className: studentClassVal, phone: phoneVal });
+      }
+      writeStore(AUTOFILL_DIR_KEY, autofillDir);
+      renderMembersDatalist();
+
+      const record = {
+        date: today,
+        receiptId: receiptId,
+        studentName: studentNameVal,
+        studentClass: studentClassVal,
+        fullName: studentNameVal + " (" + studentClassVal + ")",
+        phone: phoneVal,
+        paymentType: payTypeVal,
+        amount: amountStr,
+        method: methodVal,
+        txId: txIdVal,
+        status: "ለማረጋገጥ የሚጠብቅ"
+      };
+
+      paymentSubs.unshift(record);
+      writeStore(PAYMENT_SUBS_KEY, paymentSubs);
+
+      const finishSubmit = () => {
+        document.getElementById("pId").innerText = record.receiptId;
+        document.getElementById("pStudent").innerText = record.studentName;
+        document.getElementById("pClass").innerText = record.studentClass;
+        document.getElementById("pType").innerText = record.paymentType;
+        document.getElementById("pAmount").innerText = record.amount;
+        document.getElementById("pTxId").innerText = record.txId;
+
+        document.getElementById("paymentFormBox").classList.add("hide");
+        document.getElementById("pendingNoticeSection").classList.remove("hide");
+        setStatus("ጥያቄዎ በሒሳብ ሹም ማረጋገጫ ዝርዝር ውስጥ ተመዝግቧል።");
+        btn.disabled = false;
+        btn.innerText = "ለማረጋገጫ ላክ";
+      };
+
+      if (!API_URL || API_URL === "YOUR_GOOGLE_SCRIPT_URL_HERE") {
+        finishSubmit();
+        return;
+      }
+
+      fetch(API_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({ paymentSubmission: record })
+      }).then(finishSubmit).catch(finishSubmit);
+    });
+
+    function resetPaymentForm() {
+      document.getElementById("sundayPaymentForm").reset();
+      const sel = document.getElementById("memberSelect");
+      if (sel) sel.value = "";
+      document.getElementById("pendingNoticeSection").classList.add("hide");
+      document.getElementById("paymentFormBox").classList.remove("hide");
+      handlePaymentTypeOrNameChange();
+    }
+
+    function getMonthlyRateByClass(className) {
+      const cls = (className || "").toLowerCase();
+      if (cls.includes("ማዕከላ") || cls.includes("maek")) return 5;
+      return 10;
+    }
+
+    function parseAmountNumber(amountVal) {
+      if (typeof amountVal === "number") return amountVal;
+      const cleaned = String(amountVal || "").replace(/[^\d.]/g, "");
+      return parseFloat(cleaned) || 0;
+    }
+
+    function applyApprovedPaymentToMonthlyAndSync(item) {
+      const clsLower = (item.studentClass || "").toLowerCase();
+      const isMaek = clsLower.includes("ማዕከላ") || clsLower.includes("maek");
+      const dept = isMaek ? "ማዕከላውያን" : "ወጣት";
+      const rate = getMonthlyRateByClass(item.studentClass);
+      const paidBirr = parseAmountNumber(item.amount);
+      const isMonthlyContribution = (item.paymentType || "").includes("ወርሃዊ");
+
+      const targetList = isMaek ? maekMembers : youthMembers;
+      let member = targetList.find(
+        m => (m.name || "").trim().toLowerCase() === (item.studentName || "").trim().toLowerCase()
+      );
+
+      if (!member) {
+        member = {
+          id: Date.now() + Math.random(),
+          name: (item.studentName || "").trim(),
+          phone: (item.phone || "").trim(),
+          special: "",
+          payments: Array(12).fill("")
+        };
+        targetList.push(member);
+      } else if (item.phone && !member.phone) {
+        member.phone = item.phone.trim();
+      }
+
+      if (isMonthlyContribution) {
+        if (!Array.isArray(member.payments)) member.payments = Array(12).fill("");
+        while (member.payments.length < 12) member.payments.push("");
+
+        let monthsToFill = Math.min(12, Math.floor(paidBirr / rate));
+        let remainderBirr = paidBirr - (monthsToFill * rate);
+
+        for (let k = 0; k < 12 && monthsToFill > 0; k++) {
+          const raw = member.payments[k];
+          const isEmpty = raw === "" || raw === null || raw === undefined || Number(raw) === 0;
+          if (isEmpty) {
+            member.payments[k] = rate;
+            monthsToFill--;
+          }
+        }
+
+        if (remainderBirr > 0) {
+          for (let k = 0; k < 12; k++) {
+            const raw = member.payments[k];
+            const isEmpty = raw === "" || raw === null || raw === undefined || Number(raw) === 0;
+            if (isEmpty) {
+              member.payments[k] = remainderBirr;
+              break;
+            }
+          }
+        }
+      } else {
+        const currentSpecial = Number(member.special) || 0;
+        member.special = currentSpecial + paidBirr;
+      }
+
+      if (isMaek) {
+        writeStore(MAEK_KEY, maekMembers);
+      } else {
+        writeStore(YOUTH_KEY, youthMembers);
+      }
+
+      const membersPayload = targetList.map(m => {
+        const pays = [];
+        let monthsSum = 0;
+        for (let k = 0; k < 12; k++) {
+          const num = Number(m.payments[k]) || 0;
+          pays.push(num);
+          monthsSum += num;
+        }
+        const spNum = Number(m.special) || 0;
+        return {
+          name: m.name || "",
+          phone: m.phone || "",
+          payments: pays,
+          monthsTotal: monthsSum,
+          special: spNum,
+          rowTotal: monthsSum + spNum
+        };
+      });
+
+      const deptTotal = membersPayload.reduce((acc, row) => acc + row.rowTotal, 0);
+
+      const autoEntry = {
+        syncId: "AUTO-" + item.receiptId + "-" + Date.now(),
+        sentAt: new Date().toISOString(),
+        department: dept,
+        collector: "ሒሳብ ሹም (Auto)",
+        approvedReceiptId: item.receiptId,
+        paymentType: item.paymentType,
+        txId: item.txId,
+        total: deptTotal,
+        status: "ተረጋግጧል (Verified)",
+        synced: false,
+        members: membersPayload
+      };
+
+      savedForms.unshift(autoEntry);
+      syncQueueList.push(autoEntry);
+      writeStore(FORMS_KEY, savedForms);
+      writeStore(QUEUE_KEY, syncQueueList);
+      refreshBadges();
+
+      if (document.getElementById("activeDept").value === dept) {
+        renderTable();
+      }
+      renderFormList();
+      syncQueue();
+    }
+
+    function renderHisabList() {
+      const box = document.getElementById("hisabSubmissionsList");
+      if (!paymentSubs.length) {
+        box.innerHTML = "<p style='text-align:center; color:#64748b; font-size:13px;'>እስካሁን የገባ የክፍያ ጥያቄ የለም።</p>";
+        return;
+      }
+
+      box.innerHTML = "";
+      paymentSubs.forEach(item => {
+        const stClass =
+          item.status === "ተረጋግጧል" ? "st-verified" :
+          item.status === "ውድቅ ተደርጓል" ? "st-rejected" : "st-pending";
+
+        const card = document.createElement("div");
+        card.className = "admin-card";
+        card.innerHTML = `
+          <div class="admin-card-top">
+            <strong>${item.studentName} (${item.studentClass})</strong>
+            <span class="status-tag ${stClass}">${item.status}</span>
+          </div>
+          <div class="admin-meta">
+            ቁጥር: <strong>${item.receiptId}</strong> | ቀን: ${item.date}<br>
+            አይነት: ${item.paymentType} | መጠን: <strong>${item.amount}</strong><br>
+            መንገድ: ${item.method} | TX ID: <strong>${item.txId}</strong> | ስልክ: ${item.phone}
+          </div>
+          <div class="toolbar" style="margin:0;">
+            <button type="button" class="success sm" onclick="approvePayment('${item.receiptId}')">✓ አጽድቅ እና ደረሰኝ አዘጋጅ</button>
+            <button type="button" class="danger sm" onclick="rejectPayment('${item.receiptId}')">✕ ውድቅ አድርግ</button>
+            ${item.status === "ተረጋግጧል" ? `<button type="button" class="sm" onclick="openApprovedReceipt('${item.receiptId}')">ደረሰኝ እይ / ላክ</button>` : ""}
+          </div>
+        `;
+        box.appendChild(card);
+      });
+    }
+
+    function approvePayment(receiptId) {
+      const item = paymentSubs.find(s => s.receiptId === receiptId);
+      if (!item) return;
+      item.status = "ተረጋግጧል";
+      writeStore(PAYMENT_SUBS_KEY, paymentSubs);
+      if (API_URL && API_URL.startsWith("https://script.google.com/")) {
+        fetch(API_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ action: "approvePayment", receiptId: receiptId })
+        }).catch(() => {});
+      }
+      applyApprovedPaymentToMonthlyAndSync(item);
+      renderHisabList();
+      openApprovedReceipt(receiptId);
+    }
+
+    function rejectPayment(receiptId) {
+      initState();
+      const idx = paymentSubs.findIndex(s => String(s.receiptId || "").trim() === String(receiptId || "").trim());
+      if (idx === -1) {
+        setStatus("የሚሰረዝ ጥያቄ አልተገኘም።");
+        return;
+      }
+      paymentSubs.splice(idx, 1);
+      writeStore(PAYMENT_SUBS_KEY, paymentSubs);
+      renderHisabList();
+      setStatus("የክፍያ ጥያቄው (" + receiptId + ") ከዝርዝሩ እና ከSheet ላይ እየተሰረዘ ነው...");
+
+      if (API_URL && API_URL.startsWith("https://script.google.com/")) {
+        fetch(API_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ action: "deletePayment", receiptId: receiptId })
+        }).then(() => {
+          setStatus("የክፍያ ጥያቄው (" + receiptId + ") ከዝርዝሩ እና ከGoogle Sheet ተሰርዟል።");
+        }).catch(() => {});
+      }
+    }
+
+    function openApprovedReceipt(receiptId) {
+      const item = paymentSubs.find(s => s.receiptId === receiptId);
+      if (!item) return;
+
+      document.getElementById("rId").innerText = item.receiptId;
+      document.getElementById("rDate").innerText = item.date;
+      document.getElementById("rStudent").innerText = item.studentName;
+      document.getElementById("rClass").innerText = item.studentClass;
+      document.getElementById("rPayer").innerText = item.phone;
+      document.getElementById("rType").innerText = item.paymentType;
+      document.getElementById("rAmount").innerText = item.amount;
+      document.getElementById("rMethod").innerText = item.method;
+      document.getElementById("rTxId").innerText = item.txId;
+
+      document.getElementById("hisabPanelBox").classList.add("hide");
+      document.getElementById("approvedReceiptBox").classList.remove("hide");
+    }
+
+    function backToHisabList() {
+      document.getElementById("approvedReceiptBox").classList.add("hide");
+      document.getElementById("hisabPanelBox").classList.remove("hide");
+      renderHisabList();
+    }
+
+    function buildReceiptShareText() {
+      return [
+        "የተረጋገጠ የክፍያ ደረሰኝ",
+        "የደረሰኝ ቁጥር: " + document.getElementById("rId").innerText,
+        "ቀን: " + document.getElementById("rDate").innerText,
+        "ሙሉ ስም: " + document.getElementById("rStudent").innerText + " (" + document.getElementById("rClass").innerText + ")",
+        "የክፍያ አይነት: " + document.getElementById("rType").innerText,
+        "መጠን: " + document.getElementById("rAmount").innerText,
+        "መንገድ: " + document.getElementById("rMethod").innerText,
+        "Transaction ID: " + document.getElementById("rTxId").innerText
+      ].join("\n");
+    }
+
+    function normalizePhoneForLink(rawPhone) {
+      let p = (rawPhone || "").replace(/[^\d+]/g, "");
+      if (p.startsWith("09") && p.length === 10) return "+251" + p.slice(1);
+      if (p.startsWith("9") && p.length === 9) return "+251" + p;
+      return p;
+    }
+
+    function sendReceiptViaWhatsApp() {
+      const phone = normalizePhoneForLink(document.getElementById("rPayer").innerText);
+      const msg = encodeURIComponent(buildReceiptShareText());
+      const waDigits = phone.replace(/^\+/, "");
+      const url = waDigits ? `https://wa.me/${waDigits}?text=${msg}` : `https://wa.me/?text=${msg}`;
+      window.open(url, "_blank");
+    }
+
+    function sendReceiptViaSMS() {
+      const phone = normalizePhoneForLink(document.getElementById("rPayer").innerText);
+      const msg = encodeURIComponent(buildReceiptShareText());
+      window.location.href = `sms:${phone}?body=${msg}`;
+    }
+
+    function sendReceiptViaTelegram() {
+      const text = buildReceiptShareText();
+      const openTg = () => window.open("https://t.me/", "_blank");
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          alert("የደረሰኝ ጽሁፍ ተቀድቷል! Telegram ሲከፈት ለተጠቃሚው Paste አድርገህ ላክ።");
+          openTg();
+        }).catch(openTg);
+      } else {
+        openTg();
+      }
+    }
+
+    function copyApprovedReceiptText() {
+      const text = buildReceiptShareText();
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => alert("የደረሰኝ ጽሁፍ ተቀድቷል — ለተጠቃሚው መላክ ትችላለህ።"));
+      } else {
+        alert("የደረሰኝ ጽሁፍ ተቀድቷል:\n\n" + text);
+      }
+    }
+
+    function exportPaymentsCSV() {
+      if (!paymentSubs.length) {
+        alert("የሚወርድ የክፍያ መረጃ የለም።");
+        return;
+      }
+      const header = ["የደረሰኝ ቁጥር", "ቀን", "ሙሉ ስም", "ክፍል", "ስልክ ቁጥር", "የክፍያ አይነት", "መጠን", "መንገድ", "Transaction ID", "ሁኔታ"];
+      const rows = paymentSubs.map(item => [
+        `"${(item.receiptId || "").replace(/"/g, '""')}"`, `"${(item.date || "").replace(/"/g, '""')}"`,
+        `"${(item.studentName || "").replace(/"/g, '""')}"`, `"${(item.studentClass || "").replace(/"/g, '""')}"`,
+        `"${(item.phone || "").replace(/"/g, '""')}"`, `"${(item.paymentType || "").replace(/"/g, '""')}"`,
+        `"${(item.amount || "").replace(/"/g, '""')}"`, `"${(item.method || "").replace(/"/g, '""')}"`,
+        `"${(item.txId || "").replace(/"/g, '""')}"`, `"${(item.status || "").replace(/"/g, '""')}"`
+      ]);
+      const csv = "﻿" + [header, ...rows].map(r => r.join(",")).join("\n");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "felege_hiwot_payments.csv";
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function currentMembers() {
+      return document.getElementById("activeDept").value === "ወጣት" ? youthMembers : maekMembers;
+    }
+
+    function saveCurrentMembers() {
+      if (document.getElementById("activeDept").value === "ወጣት") {
+        writeStore(YOUTH_KEY, youthMembers);
+      } else {
+        writeStore(MAEK_KEY, maekMembers);
+      }
+    }
+
+    function updateBannerTitle() {
+      const dept = document.getElementById("activeDept").value;
+      document.getElementById("bannerTitle").textContent =
+        "የፈለገ ህይወት ሰ/ት/ቤት በንብረትና በሒሳብ ሹም የተሰራ የወራዊ ክፍያ መሰብሰቢያ ቅፅ የ" + dept + " ክፍል";
+    }
+
+    function doLogin() {
+      initState();
+      const d = document.getElementById("loginDept").value;
+      const p = (document.getElementById("loginPin").value || "").trim();
+      if (pins[d] !== p) {
+        setStatus("የተሳሳተ PIN ኮድ ነው!");
+        return;
+      }
+
+      document.getElementById("loginBox").classList.add("hide");
+      document.getElementById("appBox").classList.remove("hide");
+      document.getElementById("adminTabBtn").classList.toggle("hide", d !== "Admin");
+
+      const ad = document.getElementById("activeDept");
+      if (d === "ወጣት") {
+        ad.value = "ወጣት";
+        ad.disabled = true;
+        switchSubTab("form");
+      } else if (d === "ማዕከላውያን") {
+        ad.value = "ማዕከላውያን";
+        ad.disabled = true;
+        switchSubTab("form");
+      } else {
+        ad.disabled = false;
+        fillPinInputs();
+        switchSubTab("list");
+      }
+
+      updateBannerTitle();
+      renderTable();
+      renderFormList();
+      loadFromGoogleSheet(false);
+    }
+
+    function doLogout() {
+      document.getElementById("loginPin").value = "";
+      document.getElementById("appBox").classList.add("hide");
+      document.getElementById("loginBox").classList.remove("hide");
+      setStatus("ወጥተዋል። PIN ያስገቡ።");
+    }
+
+    function doHisabLogin() {
+      initState();
+      const inp = document.getElementById("hisabLoginPin");
+      const entered = (inp ? inp.value : "").trim();
+      if (entered !== hisabPin) {
+        setStatus("የተሳሳተ የሒሳብ ሹም PIN ኮድ ነው!");
+        alert("የተሳሳተ የሒሳብ ሹም PIN ኮድ ነው!");
+        return;
+      }
+      hisabUnlocked = true;
+      if (inp) inp.value = "";
+      document.getElementById("hisabLoginBox").classList.add("hide");
+      document.getElementById("hisabPanelBox").classList.remove("hide");
+      renderHisabList();
+      loadFromGoogleSheet(false);
+    }
+
+    function doHisabLogout() {
+      hisabUnlocked = false;
+      const inp = document.getElementById("hisabLoginPin");
+      if (inp) inp.value = "";
+      document.getElementById("approvedReceiptBox").classList.add("hide");
+      document.getElementById("hisabPanelBox").classList.add("hide");
+      document.getElementById("hisabLoginBox").classList.remove("hide");
+      setStatus("የሒሳብ ሹም ክፍል ተቆልፏል።");
+    }
+
+    function switchSubTab(tab) {
+      document.getElementById("tabForm").classList.toggle("hide", tab !== "form");
+      document.getElementById("tabList").classList.toggle("hide", tab !== "list");
+      document.getElementById("tabAdmin").classList.toggle("hide", tab !== "admin");
+      if (tab === "list") renderFormList();
+      if (tab === "admin") fillPinInputs();
+    }
+
+    function onDeptSwitch() {
+      updateBannerTitle();
+      renderTable();
+    }
+
+    function addMember() {
+      const nameInp = document.getElementById("newMemberName");
+      const phoneInp = document.getElementById("newMemberPhone");
+      const name = nameInp.value.trim();
+      const phone = (phoneInp.value || "").trim();
+      if (!name) return;
+      maekMembers.push({ id: Date.now(), name, phone, special: "", payments: Array(12).fill("") });
+      nameInp.value = "";
+      phoneInp.value = "";
+      saveCurrentMembers();
+      renderTable();
+    }
+
+    function updatePayment(memberIdx, monthIdx, val) {
+      const list = currentMembers();
+      list[memberIdx].payments[monthIdx] = val === "" ? "" : Number(val);
+      saveCurrentMembers();
+      renderTable();
+    }
+
+    function updateSpecial(memberIdx, val) {
+      const list = currentMembers();
+      list[memberIdx].special = val === "" ? "" : Number(val);
+      saveCurrentMembers();
+      renderTable();
+    }
+
+    function updateMemberName(memberIdx, val) {
+      maekMembers[memberIdx].name = val;
+      saveCurrentMembers();
+    }
+
+    function updateMemberPhone(memberIdx, val) {
+      const list = currentMembers();
+      list[memberIdx].phone = val;
+      saveCurrentMembers();
+    }
+
+    function resetData() {
+      if (!confirm("መረጃውን ወደ መጀመሪያው ልመልስ?")) return;
+      if (document.getElementById("activeDept").value === "ወጣት") {
+        youthMembers = buildYouthDefaults();
+        writeStore(YOUTH_KEY, youthMembers);
+      } else {
+        maekMembers = buildMaekDefaults();
+        writeStore(MAEK_KEY, maekMembers);
+      }
+      renderTable();
+      setStatus("መረጃው ወደ መጀመሪያው ተመልሷል።");
+    }
+
+    function renderTable() {
+      const dept = document.getElementById("activeDept").value;
+      const isMaek = dept === "ማዕከላውያን";
+      document.getElementById("maekAddRow").classList.toggle("hide", !isMaek);
+
+      const mLimit = parseInt(document.getElementById("monthLimit").value, 10) || 12;
+      const activeMonths = MONTHS.slice(0, mLimit);
+
+      let headHtml = "<tr><th>ተ.ቁ</th><th>ሙሉ ስም</th><th>ስልክ ቁጥር</th>";
+      activeMonths.forEach(m => { headHtml += "<th>" + m + "</th>"; });
+      headHtml += "<th class='special-th'>በልዩነት</th><th>ድምር</th>";
+      if (isMaek) headHtml += "<th>አጥፋ</th>";
+      headHtml += "</tr>";
+      document.getElementById("thead").innerHTML = headHtml;
+
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const tbody = document.getElementById("tbody");
+      tbody.innerHTML = "";
+
+      const list = currentMembers();
+      const monthTotals = Array(mLimit).fill(0);
+      let specialTotal = 0;
+      let grandTotal = 0;
+      let visibleCount = 0;
+
+      list.forEach((m, mIdx) => {
+        const nameMatch = (m.name || "").toLowerCase().includes(q);
+        const phoneMatch = (m.phone || "").toLowerCase().includes(q);
+        if (q && !nameMatch && !phoneMatch) return;
+        visibleCount++;
+        const tr = document.createElement("tr");
+
+        const tdNum = document.createElement("td");
+        tdNum.textContent = String(visibleCount);
+        tr.appendChild(tdNum);
+
+        const tdName = document.createElement("td");
+        tdName.className = "name";
+        if (isMaek) {
+          const nInp = document.createElement("input");
+          nInp.type = "text";
+          nInp.className = "mname-inp";
+          nInp.value = m.name || "";
+          nInp.onchange = (e) => updateMemberName(mIdx, e.target.value);
+          tdName.appendChild(nInp);
+        } else {
+          tdName.textContent = m.name;
+        }
+        tr.appendChild(tdName);
+
+        const tdPhone = document.createElement("td");
+        const pInp = document.createElement("input");
+        pInp.type = "tel";
+        pInp.className = "phone-inp";
+        pInp.placeholder = "ስልክ ቁጥር አስገባ";
+        pInp.value = m.phone || "";
+        pInp.onchange = (e) => updateMemberPhone(mIdx, e.target.value);
+        tdPhone.appendChild(pInp);
+        tr.appendChild(tdPhone);
+
+        let rowSum = 0;
+        for (let k = 0; k < mLimit; k++) {
+          const val = m.payments[k];
+          const num = Number(val) || 0;
+          rowSum += num;
+          monthTotals[k] += num;
+
+          const td = document.createElement("td");
+          const input = document.createElement("input");
+          input.type = "number";
+          input.className = "amt";
+          input.min = "0";
+          input.value = val === "" ? "" : val;
+          input.onchange = (e) => updatePayment(mIdx, k, e.target.value);
+          td.appendChild(input);
+          tr.appendChild(td);
+        }
+
+        const spVal = m.special;
+        const spNum = Number(spVal) || 0;
+        specialTotal += spNum;
+        rowSum += spNum;
+
+        const tdSpecial = document.createElement("td");
+        const spInp = document.createElement("input");
+        spInp.type = "number";
+        spInp.className = "special-amt";
+        spInp.min = "0";
+        spInp.placeholder = "0";
+        spInp.value = spVal === "" || spVal === undefined ? "" : spVal;
+        spInp.onchange = (e) => updateSpecial(mIdx, e.target.value);
+        tdSpecial.appendChild(spInp);
+        tr.appendChild(tdSpecial);
+
+        grandTotal += rowSum;
+        const tdSum = document.createElement("td");
+        tdSum.textContent = String(rowSum);
+        tdSum.style.fontWeight = "bold";
+        tr.appendChild(tdSum);
+
+        if (isMaek) {
+          const tdDel = document.createElement("td");
+          const btnDel = document.createElement("button");
+          btnDel.type = "button";
+          btnDel.className = "danger sm";
+          btnDel.textContent = "X";
+          btnDel.onclick = () => {
+            maekMembers.splice(mIdx, 1);
+            saveCurrentMembers();
+            renderTable();
+          };
+          tdDel.appendChild(btnDel);
+          tr.appendChild(tdDel);
+        }
+
+        tbody.appendChild(tr);
+      });
+
+      const totalTr = document.createElement("tr");
+      totalTr.className = "total-row";
+      totalTr.innerHTML =
+        `<td colspan="3">ጠቅላላ ድምር</td>` +
+        monthTotals.map(t => `<td>${t}</td>`).join("") +
+        `<td>${specialTotal}</td>` +
+        `<td>${grandTotal}</td>` +
+        (isMaek ? `<td></td>` : ``);
+      tbody.appendChild(totalTr);
+
+      document.getElementById("grandPill").textContent =
+        "ጠቅላላ ድምር: " + grandTotal + " ብር (በልዩነት: " + specialTotal + " ብር)";
+    }
+
+    function saveSubmission(andSync) {
+      const dept = document.getElementById("activeDept").value;
+      const collector = (document.getElementById("collectorInput").value || "").trim() || "ያልተጠቀሰ";
+      const mLimit = parseInt(document.getElementById("monthLimit").value, 10) || 12;
+      const list = currentMembers();
+
+      const membersPayload = [];
+      let totalSum = 0;
+
+      list.forEach(m => {
+        const nm = (m.name || "").trim();
+        const ph = (m.phone || "").trim();
+        const pays = [];
+        let rSum = 0;
+        for (let k = 0; k < mLimit; k++) {
+          const num = Number(m.payments[k]) || 0;
+          pays.push(num);
+          rSum += num;
+        }
+        const spNum = Number(m.special) || 0;
+        rSum += spNum;
+        if (nm || ph || rSum > 0) {
+          membersPayload.push({ name: nm, phone: ph, payments: pays, special: spNum, rowTotal: rSum });
+          totalSum += rSum;
+        }
+      });
+
+      const entry = {
+        syncId: String(Date.now()) + "-" + String(Math.floor(Math.random() * 100000)),
+        sentAt: new Date().toISOString(),
+        department: dept,
+        collector,
+        total: totalSum,
+        status: "በሒሳብ ሹም ማረጋገጫ የሚጠብቅ (Pending)",
+        synced: false,
+        members: membersPayload
+      };
+
+      savedForms.unshift(entry);
+      syncQueueList.push(entry);
+      writeStore(FORMS_KEY, savedForms);
+      writeStore(QUEUE_KEY, syncQueueList);
+      refreshBadges();
+      renderFormList();
+
+      if (andSync) {
+        syncQueue();
+      } else {
+        setStatus("መረጃው በስልክ (Offline) ተቀምጧል።");
+      }
+    }
+
+    function syncQueue() {
+      if (!syncQueueList.length) {
+        setStatus("ለማመሳሰል የሚጠብቅ መረጃ የለም።");
+        return;
+      }
+      setStatus("ወደ Google Sheet በመላክ ላይ...");
+
+      if (!API_URL || API_URL === "YOUR_GOOGLE_SCRIPT_URL_HERE" || !API_URL.startsWith("https://script.google.com/")) {
+        setStatus("የApps Script Web App URL አልተዋቀረም — መረጃው በስልክ (Local) ተቀምጧል።");
+        return;
+      }
+
+      fetch(API_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({ items: syncQueueList })
+      }).then(() => {
+        const sentIds = {};
+        syncQueueList.forEach(item => { sentIds[item.syncId] = true; });
+        savedForms.forEach(f => { if (sentIds[f.syncId]) f.synced = true; });
+        const sentCount = syncQueueList.length;
+        syncQueueList = [];
+        writeStore(FORMS_KEY, savedForms);
+        writeStore(QUEUE_KEY, syncQueueList);
+        refreshBadges();
+        renderFormList();
+        setStatus("ተልኳል! (" + sentCount + " ቅጽ ወደ Google Sheet ተልኳል)");
+      }).catch(err => {
+        setStatus("Sync ችግር: " + err.message + " (በስልክ ተቀምጧል)");
+      });
+    }
+
+    function renderFormList() {
+      const tb = document.getElementById("listTbody");
+      if (!savedForms.length) {
+        tb.innerHTML = "<tr><td colspan='7'>የተመዘገበ ቅጽ የለም።</td></tr>";
+        return;
+      }
+      tb.innerHTML = savedForms.map((f, idx) => `
+        <tr>
+          <td>${(f.sentAt || "").slice(0, 16).replace("T", " ")}</td>
+          <td>${f.department}</td>
+          <td>${f.collector}</td>
+          <td>${(f.members || []).length}</td>
+          <td><strong>${Number(f.total || 0)}</strong></td>
+          <td>${f.synced ? "Synced" : "Pending"}</td>
+          <td><button type="button" class="secondary sm" onclick="loadSavedForm(${idx})">ክፈት</button></td>
+        </tr>
+      `).join("");
+    }
+
+    function loadSavedForm(idx) {
+      const f = savedForms[idx];
+      if (!f) return;
+      document.getElementById("activeDept").value = f.department;
+      document.getElementById("collectorInput").value = f.collector || "";
+      const mLen = (f.members && f.members[0] && f.members[0].payments) ? f.members[0].payments.length : 12;
+      const mSel = document.getElementById("monthLimit");
+      if ([1, 3, 6, 12].includes(mLen)) mSel.value = String(mLen);
+
+      const targetList = f.department === "ወጣት" ? youthMembers : maekMembers;
+      (f.members || []).forEach(fm => {
+        const found = targetList.find(m => m.name === fm.name);
+        if (found) {
+          if (fm.phone !== undefined) found.phone = fm.phone;
+          if (fm.special !== undefined) found.special = fm.special ? fm.special : "";
+          for (let k = 0; k < 12; k++) {
+            found.payments[k] = fm.payments[k] ? fm.payments[k] : "";
+          }
+        } else if (f.department === "ማዕከላውያን") {
+          const p = Array(12).fill("");
+          for (let k = 0; k < Math.min(12, (fm.payments || []).length); k++) {
+            if (fm.payments[k]) p[k] = fm.payments[k];
+          }
+          targetList.push({
+            id: Date.now() + Math.random(),
+            name: fm.name,
+            phone: fm.phone || "",
+            special: fm.special ? fm.special : "",
+            payments: p
+          });
+        }
+      });
+
+      saveCurrentMembers();
+      updateBannerTitle();
+      switchSubTab("form");
+      renderTable();
+      setStatus("ቅጹ ተከፍቷል: " + f.department);
+    }
+
+    function fillPinInputs() {
+      document.getElementById("pinYouthInp").value = "";
+      document.getElementById("pinMaekInp").value = "";
+      document.getElementById("pinAdminInp").value = "";
+    }
+
+    function savePins() {
+      pins = {
+        "ወጣት": (document.getElementById("pinYouthInp").value || "").trim() || pins["ወጣት"],
+        "ማዕከላውያን": (document.getElementById("pinMaekInp").value || "").trim() || pins["ማዕከላውያን"],
+        "Admin": (document.getElementById("pinAdminInp").value || "").trim() || pins["Admin"]
+      };
+      writeStore(PINS_KEY, pins);
+      fillPinInputs();
+      setStatus("PIN ቁጥሮች ተቀይረዋል።");
+    }
+
+    function resetPins() {
+      pins = { ...DEFAULT_PINS };
+      writeStore(PINS_KEY, pins);
+      hisabPin = DEFAULT_HISAB_PIN;
+      writeStore(HISAB_PIN_KEY, hisabPin);
+      fillPinInputs();
+      setStatus("PIN ቁጥሮች ወደ ነባር ተመልሰዋል።");
+    }
+
+    function changeSelectedPinCode() {
+      initState();
+      const target = document.getElementById("pinTargetDept").value;
+      const newInp = document.getElementById("newCodeInp");
+      const confInp = document.getElementById("confirmCodeInp");
+      const code1 = (newInp.value || "").trim();
+      const code2 = (confInp.value || "").trim();
+
+      if (!code1 || code1.length < 4) {
+        alert("እባክዎ ቢያንስ 4 ፊደል/ቁጥር ያለው አዲስ PIN ያስገቡ።");
+        newInp.focus();
+        return;
+      }
+      if (code1 !== code2) {
+        alert("ሁለቱ PIN ኮዶች አይመሳሰሉም! እንደገና በትክክል ያስገቡ።");
+        confInp.focus();
+        return;
+      }
+
+      if (target === "hisab") {
+        hisabPin = code1;
+        writeStore(HISAB_PIN_KEY, hisabPin);
+        setStatus("የሒሳብ ሹም PIN ኮድ ተቀይሯል!");
+        alert("የሒሳብ ሹም PIN ኮድ በተሳካ ሁኔታ ተቀይሯል።");
+      } else {
+        pins[target] = code1;
+        writeStore(PINS_KEY, pins);
+        setStatus("የ" + target + " መሰብሰቢያ PIN ኮድ ተቀይሯል!");
+        alert("የ" + target + " መሰብሰቢያ PIN ኮድ በተሳካ ሁኔታ ተቀይሯል።");
+      }
+
+      newInp.value = "";
+      confInp.value = "";
+    }
+
+    function exportCSV() {
+      const mLimit = parseInt(document.getElementById("monthLimit").value, 10) || 12;
+      const activeMonths = MONTHS.slice(0, mLimit);
+      const list = currentMembers();
+      const header = ["ተ.ቁ", "ሙሉ ስም", "ስልክ ቁጥር", ...activeMonths, "በልዩነት", "ድምር"];
+      const rows = list.map((m, i) => {
+        const pays = [];
+        let sum = 0;
+        for (let k = 0; k < mLimit; k++) {
+          const num = Number(m.payments[k]) || 0;
+          pays.push(num);
+          sum += num;
+        }
+        const spNum = Number(m.special) || 0;
+        sum += spNum;
+        return [
+          i + 1,
+          `"${(m.name || "").replace(/"/g, '""')}"`, `"${(m.phone || "").replace(/"/g, '""')}"`,
+          ...pays,
+          spNum,
+          sum
+        ];
+      });
+      const csv = "﻿" + [header, ...rows].map(r => r.join(",")).join("\n");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "felege_hiwot_contribution.csv";
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function generateQRs() {
+      try {
+        if (typeof QRCode === "undefined") {
+          document.getElementById("linkQrBox").innerText = "ኢንተርኔት ሲኖር QR ይፈጠራል";
+          document.getElementById("payQrBox").innerText = "ኢንተርኔት ሲኖር QR ይፈጠራል";
+          return;
+        }
+
+        const currentHref = window.location.href || "";
+        const isWebUrl = currentHref.startsWith("http://") || currentHref.startsWith("https://");
+        const pageUrl = isWebUrl ? currentHref : "https://dawitzengse-hub.github.io/felege-hiwot-contribution-/";
+
+        const telebirrAcc = (document.getElementById("telebirrAcc").value || "").trim();
+        const bankAcc = (document.getElementById("bankAcc").value || "").trim();
+
+        document.getElementById("linkQrBox").innerHTML = "";
+        document.getElementById("payQrBox").innerHTML = "";
+        document.getElementById("linkCaption").innerText = pageUrl;
+
+        const paySummary = [
+          telebirrAcc ? "Telebirr: " + telebirrAcc : "",
+          bankAcc ? "Bank: " + bankAcc : ""
+        ].filter(Boolean).join(" | ") || "አካውንት ገና አልተሞላም";
+
+        document.getElementById("payCaption").innerText = paySummary;
+
+        new QRCode(document.getElementById("linkQrBox"), {
+          text: pageUrl,
+          width: 110,
+          height: 110,
+          colorDark: "#092c4c",
+          colorLight: "#ffffff"
+        });
+
+        const payQrText = [
+          telebirrAcc ? "Telebirr: " + telebirrAcc : "",
+          bankAcc ? "Bank: " + bankAcc : ""
+        ].filter(Boolean).join(" - ") || pageUrl;
+
+        new QRCode(document.getElementById("payQrBox"), {
+          text: payQrText,
+          width: 110,
+          height: 110,
+          colorDark: "#092c4c",
+          colorLight: "#ffffff"
+        });
+      } catch (err) {
+        document.getElementById("linkQrBox").innerText = "QR ማመንጨት አልተቻለም";
+        document.getElementById("payQrBox").innerText = "QR ማመንጨት አልተቻለም";
+      }
+    }
+
+    function printQrCodes() {
+      document.body.classList.add("printing-qr");
+      window.print();
+      setTimeout(() => document.body.classList.remove("printing-qr"), 500);
+    }
+
+    function printReceipt() {
+      document.body.classList.remove("printing-qr");
+      window.print();
+    }
+
+
+    async function loadFromGoogleSheet(silent = false) {
+      if (!API_URL || !API_URL.startsWith("https://script.google.com/")) return;
+      if (!silent) setStatus("መረጃ ከGoogle Sheet በመጫን ላይ...");
+      try {
+        const sep = API_URL.includes("?") ? "&" : "?";
+        const res = await fetch(API_URL + sep + "action=read&t=" + Date.now(), {
+          method: "GET",
+          redirect: "follow"
+        });
+        const text = await res.text();
+        let data;
+        try {
+          data = JSON.parse(text);
+        } catch (parseErr) {
+          if (!silent) setStatus("Google Sheet ምላሽ ትክክል አይደለም (Apps Script ላይ Who has access: Anyone መሆኑን ያረጋግጡ)።");
+          return;
+        }
+
+        const paymentsArr = Array.isArray(data) ? data : (Array.isArray(data.payments) ? data.payments : null);
+        if (paymentsArr) {
+          paymentSubs = paymentsArr.map(p => ({
+            receiptId: String(p.receiptId || p["የደረሰኝ ቁጥር"] || ""),
+            date: String(p.date || p["ቀን"] || ""),
+            studentName: String(p.studentName || p.fullName || p["ሙሉ ስም"] || ""),
+            studentClass: String(p.studentClass || p["ክፍል"] || ""),
+            fullName: String(p.fullName || p.studentName || p["ሙሉ ስም"] || ""),
+            phone: String(p.phone || p["ስልክ ቁጥር"] || ""),
+            paymentType: String(p.paymentType || p["የክፍያ አይነት"] || ""),
+            amount: String(p.amount || p["መጠን"] || ""),
+            method: String(p.method || p["መንገድ"] || ""),
+            txId: String(p.txId || p["Transaction ID"] || ""),
+            status: String(p.status || p["ሁኔታ"] || "ለማረጋገጥ የሚጠብቅ")
+          }));
+          writeStore(PAYMENT_SUBS_KEY, paymentSubs);
+          if (hisabUnlocked) renderHisabList();
+        }
+
+        if (data && Array.isArray(data.youth) && data.youth.length) {
+          youthMembers = data.youth.map((m, idx) => ({
+            id: idx + 1,
+            name: m.name || "",
+            phone: m.phone || "",
+            special: m.special ? m.special : "",
+            payments: Array.from({ length: 12 }, (_, k) => (m.payments && m.payments[k]) ? m.payments[k] : "")
+          }));
+          writeStore(YOUTH_KEY, youthMembers);
+        }
+
+        if (data && Array.isArray(data.maek) && data.maek.length) {
+          maekMembers = data.maek.map((m, idx) => ({
+            id: idx + 1,
+            name: m.name || "",
+            phone: m.phone || "",
+            special: m.special ? m.special : "",
+            payments: Array.from({ length: 12 }, (_, k) => (m.payments && m.payments[k]) ? m.payments[k] : "")
+          }));
+          writeStore(MAEK_KEY, maekMembers);
+        }
+
+        const dirMap = new Map();
+        autofillDir.forEach(d => { if (d.name) dirMap.set(d.name.trim(), d); });
+        youthMembers.forEach(m => {
+          if (m.name && m.name.trim()) {
+            dirMap.set(m.name.trim(), { name: m.name.trim(), className: "ወጣት ክፍል", phone: m.phone || "" });
+          }
+        });
+        maekMembers.forEach(m => {
+          if (m.name && m.name.trim()) {
+            dirMap.set(m.name.trim(), { name: m.name.trim(), className: "ማዕከላውያን ክፍል", phone: m.phone || "" });
+          }
+        });
+        autofillDir = Array.from(dirMap.values());
+        writeStore(AUTOFILL_DIR_KEY, autofillDir);
+        renderMembersDatalist();
+
+        if (!document.getElementById("appBox").classList.contains("hide")) {
+          renderTable();
+        }
+        const cnt = paymentsArr ? paymentsArr.length : 0;
+        if (!silent) setStatus("መረጃው ከGoogle Sheet ተጭኗል! (" + cnt + " የክፍያ መዝገቦች)");
+      } catch (err) {
+        if (!silent) setStatus("ከGoogle Sheet ማንበብ አልተቻለም: " + err.message);
+      }
+    }
+
+    window.addEventListener("load", () => {
+      initState();
+      initAccounts();
+      renderMembersDatalist();
+      handlePaymentTypeOrNameChange();
+      generateQRs();
+      loadFromGoogleSheet(true);
+    });
+  </script>
+</body>
+</html>
